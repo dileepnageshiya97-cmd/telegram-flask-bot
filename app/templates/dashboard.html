@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <style>
+        body { font-family: sans-serif; background-color: #0f172a; color: #f8fafc; padding: 40px 20px; }
+        .container { max-width: 900px; margin: 0 auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        h1 { color: #38bdf8; }
+        .back-btn { background: #334155; color: white; padding: 8px 16px; text-decoration: none; border-radius: 6px; }
+        table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 10px; overflow: hidden; }
+        th, td { padding: 14px 18px; text-align: left; }
+        th { background-color: #0284c7; color: white; }
+        tr { border-bottom: 1px solid #334155; }
+        tr:nth-child(even) { background-color: #182234; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👥 Registered Telegram Users</h1>
+            <a href="/" class="back-btn">&larr; Home</a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Telegram ID</th>
+                    <th>Username</th>
+                    <th>First Name</th>
+                    <th>Joined At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td><code>{{ user.telegram_id }}</code></td>
+                    <td>{{ '@' + user.username if user.username else 'N/A' }}</td>
+                    <td>{{ user.first_name }}</td>
+                    <td>{{ user.joined_at.strftime('%Y-%m-%d %H:%M:%S') if user.joined_at else 'N/A' }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" style="text-align: center; color: #94a3b8; padding: 30px;">
+                        Koi user abhi tak register nahi hua hai.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
